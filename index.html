@@ -860,10 +860,10 @@
         var mount=document.getElementById('ytPlayerMount');mount.innerHTML='';
         var ifr=document.createElement('iframe');
         ifr.src='https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(YT_CHANNEL_ID)+'&enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0';
-        ifr.title='C&S ICM live stream on YouTube';ifr.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');ifr.setAttribute('allowfullscreen','');
+        ifr.title='C&S ICM live stream on YouTube';ifr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');ifr.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');ifr.setAttribute('allowfullscreen','');
         mount.appendChild(ifr);
-        player=new YT.Player(ifr,{events:{
-          onReady:function(){evaluate();pollTimer=setInterval(evaluate,1500);decideTimer=setTimeout(function(){if(state==='checking')goOffline();},7000);},
+        player=new YT.Player(ifr,{playerVars:{origin:'https://iq-i.github.io'},events:{
+          onReady:function(){evaluate();pollTimer=setInterval(evaluate,1500);decideTimer=setTimeout(function(){if(state==='checking')goOffline();},25000);},
           onStateChange:function(e){if(e.data===1||e.data===3)goLive();else if(e.data===0&&state==='live')goOffline();},
           onError:function(){goOffline();}
         }});
