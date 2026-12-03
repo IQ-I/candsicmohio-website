@@ -554,7 +554,7 @@
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Live Hub &amp; watch</p><h2>Church beyond<br/>the building.</h2></div><p>Join us live online, wherever you are. Follow any of our platforms below to watch worship as it happens and catch up on recent services.</p></div>
         <div class="live-stage" id="liveStage">
-          <div class="stage-head"><span class="stage-kicker">Now Live · YouTube</span><span class="stage-state" id="stageState" role="status" aria-live="polite">Not live right now</span></div>
+          <div class="stage-head"><span class="stage-kicker">Live Hub · YouTube</span><span class="stage-state" id="stageState" role="status" aria-live="polite">Not live right now</span></div>
           <div class="stage-frame">
             <div class="stage-panel offline-card on" id="stageOffline">
               <span class="particle" style="left:9%;width:7px;height:7px;animation-delay:0s" aria-hidden="true"></span>
@@ -859,13 +859,13 @@
       function buildPlayer(){
         var mount=document.getElementById('ytPlayerMount');mount.innerHTML='';
         var ifr=document.createElement('iframe');
-        ifr.src='https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(YT_CHANNEL_ID)+'&enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0';
+        ifr.src='https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(YT_CHANNEL_ID)+'&enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0&origin='+encodeURIComponent('https://iq-i.github.io');
         ifr.title='C&S ICM live stream on YouTube';ifr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');ifr.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');ifr.setAttribute('allowfullscreen','');
         mount.appendChild(ifr);
         player=new YT.Player(ifr,{playerVars:{origin:'https://iq-i.github.io'},events:{
-          onReady:function(){evaluate();pollTimer=setInterval(evaluate,1500);decideTimer=setTimeout(function(){if(state==='checking')goOffline();},25000);},
+          onReady:function(){try{player.mute();player.playVideo();}catch(e){}evaluate();pollTimer=setInterval(evaluate,1500);decideTimer=setTimeout(function(){if(state==='checking')goOffline();},25000);},
           onStateChange:function(e){if(e.data===1||e.data===3)goLive();else if(e.data===0&&state==='live')goOffline();},
-          onError:function(){goOffline();}
+          onError:function(e){try{window.__liveHubLastError=e&&e.data;console.warn('Live Hub player error',e&&e.data);}catch(_){}goOffline();}
         }});
       }
       function checkLive(){
