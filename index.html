@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#11110f" />
-  <link rel="icon" type="image/jpeg" href="assets/logo-icm-v1.jpg" />
-  <link rel="apple-touch-icon" href="assets/logo-icm-v1.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <title>C&amp;S ICM — International Christian Ministry | Orisun Iyanu · Cincinnati</title>
   <meta name="description" content="C&S ICM Church in Cincinnati — a gathering place for Christians to worship in love and focus on God." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -294,6 +296,20 @@
     .copy-link-btn:hover{background:var(--gold);border-color:var(--gold);color:#171712}
     .mobile-app-grid.solo{grid-template-columns:minmax(280px,430px);justify-content:center}
     .desktop-app-grid.solo{grid-template-columns:1fr;max-width:920px;margin-inline:auto}
+    .impact{margin-top:26px;padding:clamp(30px,4.5vw,52px);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:radial-gradient(640px 300px at 12% -80px,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),linear-gradient(160deg,#1e1d17,#141410 62%);color:var(--on-night);position:relative;overflow:hidden}
+    .impact-grid{display:grid;grid-template-columns:auto 1.15fr .85fr;gap:clamp(22px,4vw,48px);align-items:center;position:relative;z-index:1}
+    .impact-logo{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 42%;background:#2a2a2a;box-shadow:0 0 0 2px var(--gold),0 16px 36px rgba(0,0,0,.45)}
+    .impact h3{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px}
+    .impact h3 em{font-style:italic;color:var(--gold-bright)}
+    .impact-lede{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2vw,1.45rem);color:var(--gold-bright);margin:0}
+    .impact-copy p{color:#c9cabe;margin:0 0 14px}
+    .impact-copy p:last-child{margin-bottom:0}
+    .impact-index{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:clamp(24px,3.5vw,38px);padding-top:22px;border-top:1px solid color-mix(in srgb,var(--gold) 38%,transparent);position:relative;z-index:1}
+    .impact-index span{display:inline-flex;align-items:baseline;gap:10px;font-size:.92rem;color:#d8d5c8}
+    .impact-index b{font-family:var(--serif);font-size:1.15rem;color:var(--gold-bright)}
+    .impact-index strong{color:var(--on-night)}
+    @media (max-width:900px){.impact-grid{grid-template-columns:auto 1fr}.impact-copy{grid-column:1/-1}.impact-logo{width:84px;height:84px}}
+    @media (max-width:560px){.impact{padding:28px 22px}.impact-grid{grid-template-columns:1fr;gap:18px}.impact-logo{width:76px;height:76px}.impact-index{flex-direction:column;gap:12px}}
     .events-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
     .event-feature{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
     .flyer{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px 26px;color:#fdf8ea;isolation:isolate}
@@ -407,6 +423,38 @@
     .welcome-note{font-family:var(--serif);font-size:clamp(1.14rem,1.5vw,1.32rem);line-height:1.6;color:var(--ink);margin:0;max-width:640px}
     .welcome-sign{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:color-mix(in srgb,var(--gold) 78%,var(--ink));margin:16px 0 0}
     @media (max-width:640px){.welcome-card{grid-template-columns:1fr;gap:22px;padding:28px 22px;margin-bottom:40px;text-align:left}.welcome-frame img{width:138px;height:138px}}
+
+    /* ——— Reel effects: 3D parallax + liquid melt (hero) · image accordion (community) · exploded view (Our Story) ——— */
+    .hero-art .sun,.hero-art .arches,.hero-art .hero-logo,.hero-art .hero-label{will-change:transform}
+    .community-grid{display:flex;gap:10px;height:560px;align-items:stretch}
+    .community-card{margin:0;flex-grow:1;flex-shrink:1;flex-basis:0;min-width:0;position:relative;display:block;border-radius:8px;cursor:pointer;transition:flex-grow .65s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease}
+    .community-card.is-active{flex-grow:7.5}
+    .community-card:hover{transform:none}
+    @media (hover:hover) and (min-width:701px){.community-card:hover{flex-grow:7.5}}
+    .community-card .community-media{position:absolute;inset:0;width:100%;height:100%}
+    .community-card .community-media img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+    .community-card .community-media.contain img{object-fit:contain}
+    .community-card figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:46px 18px 16px;background:linear-gradient(to top,rgba(9,9,7,.86),rgba(9,9,7,.42) 62%,rgba(9,9,7,0));color:#f7f4e9;opacity:0;transform:translateY(10px);transition:opacity .35s ease .1s,transform .35s ease .1s;pointer-events:none}
+    .community-card.is-active figcaption,.community-card:hover figcaption,.community-card:focus-within figcaption{opacity:1;transform:none}
+    .community-card figcaption strong{color:#fff}
+    .community-card figcaption p{color:rgba(247,244,233,.86)}
+    .community-card figcaption .source-tag{color:var(--gold-bright);border-color:rgba(242,191,85,.55)}
+    .community-card:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+    @media (max-width:950px){.community-grid{height:480px}}
+    @media (max-width:700px){
+      .community-grid{flex-direction:column;height:auto;gap:10px}
+      .community-card{flex:none;height:76px;transition:height .55s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease}
+      .community-card.is-active{height:350px}
+    }
+    .story-timeline{position:relative;margin-top:34px;padding-top:36px;--explode:1}
+    .story-timeline:before{content:"";position:absolute;top:9px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--gold));transform:scaleX(calc(.12 + .88*var(--explode)));opacity:calc(.3 + .7*var(--explode))}
+    .timeline-track{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+    .milestone{position:relative;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);padding:22px;will-change:transform}
+    .m-dot{position:absolute;top:-35px;left:22px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+    .milestone-date{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+    .milestone h4{font-family:var(--serif);font-size:1.5rem;line-height:1.12;letter-spacing:-.01em;margin:8px 0 0}
+    @media (max-width:700px){.timeline-track{grid-template-columns:1fr}.story-timeline:before{display:none}.m-dot{display:none}}
+    @media (prefers-reduced-motion:reduce){.community-card{transition:none}.milestone{transform:none!important}}
   </style>
 </head>
 <body>
@@ -522,6 +570,13 @@
         </div>
 
         <div class="story-intro reveal"><img src="assets/logo-icm-founded-2016.jpg" alt="C&amp;S ICM Church logo — Founded 2016 emblem" width="64" height="64" loading="lazy" /><div><p class="eyebrow">Our Story</p><h3 class="story-title">Two stories, one stream of prayer.</h3></div></div>
+        <div class="story-timeline" id="storyTimeline" aria-label="Our Story timeline">
+          <div class="timeline-track">
+            <article class="milestone"><span class="m-dot" aria-hidden="true"></span><span class="milestone-date">September 1925</span><h4>Cherubim and Seraphim began in Lagos</h4></article>
+            <article class="milestone"><span class="m-dot" aria-hidden="true"></span><span class="milestone-date">2016</span><h4>ICM began in Cincinnati</h4></article>
+            <article class="milestone"><span class="m-dot" aria-hidden="true"></span><span class="milestone-date">August 16, 2026</span><h4>ICM 10th Anniversary</h4></article>
+          </div>
+        </div>
         <div class="story-grid">
           <article class="story-card reveal"><span class="story-kicker">Lagos, Nigeria · 1925</span><h3>How Cherubim and Seraphim Started</h3><p>In <strong>September 1925</strong>, in Lagos, Nigeria, the Cherubim and Seraphim movement was founded by <strong>Moses Orimolade Tunolase</strong> and <strong>Christiana Abiodun Akinsowon</strong> — remembered as Captain Abiodun. Months earlier, in <strong>June 1925</strong>, Abiodun had been healed after falling into a trance, and word of her healing drew many to seek God in prayer.</p><p>As part of the <strong>Aladura</strong> — the “praying people” — movement, the church was built on fervent prayer, revelation, and divine healing. Known for its white garments and heartfelt worship, the movement spread from Nigeria across Ghana, the United Kingdom, and the United States. It is that same stream of prayer we stand in today.</p><ul class="story-facts"><li>June 1925 · A healing</li><li>September 1925 · Founded in Lagos</li><li>Aladura · The praying people</li></ul></article>
           <article class="story-card accent reveal"><span class="story-kicker">Cincinnati, Ohio · 2016</span><h3>ICM — How We Started</h3><p>Our own story begins in <strong>Cincinnati in 2016</strong> — the year carried on our church emblem, “Founded 2016.” On <strong>August 16, 2026</strong>, we celebrated our <strong>10th Anniversary</strong>, giving thanks for a decade of God’s faithfulness.</p><p>Today, C&amp;S International Christian Ministry — <strong>Orisun Iyanu</strong> — gathers at <strong>10794 Hamilton Ave, Cincinnati, OH 45231</strong>, with Youth Bible Study at 10am and Sunday Service at 11am. One family, still praying, still worshipping, still welcoming everyone who comes through the door.</p><ul class="story-facts"><li>Founded 2016 · Cincinnati</li><li>10th Anniversary · Aug 16, 2026</li><li>Orisun Iyanu</li></ul></article>
@@ -570,7 +625,7 @@
         <div class="section-head"><div><p class="eyebrow">Our Community</p><h2>One faith,<br/>one love.</h2><span class="orisun-line">Orisun Iyanu</span></div><p>The church family, gathered in worship, prayer and celebration.</p></div>
         <p class="community-intro">Our family in worship, prayer, and celebration — photos from our own public church media.</p>
         <div class="community-grid">
-          <figure class="community-card reveal">
+          <figure class="community-card reveal is-active">
             <button class="community-media" type="button" data-lightbox="assets/logo-icm-v1.jpg" data-caption="The C&amp;S ICM emblem — Cherubim and Seraphim Church, International Christian Ministry, Cincinnati, Ohio." data-source="Church logo" aria-label="Enlarge the C and S ICM Church logo"><img src="assets/logo-icm-v1.jpg" alt="C&amp;S ICM Church logo" loading="lazy" /></button>
             <figcaption><span class="source-tag">Church logo</span><strong>Our church emblem</strong><p>The gold ICM seal of Cherubim and Seraphim Church, Cincinnati, Ohio.</p></figcaption>
           </figure>
@@ -645,6 +700,23 @@
           <article class="studio-card reveal"><p class="studio-signature">Media / IT ministry</p><h3>Sound. Screens.<br/>Streams. Systems.</h3><p>The team supports worship presentation, production, livestreams, digital communication and the dependable technology behind ministry.</p></article>
           <article class="studio-card accent reveal"><p class="studio-signature">Development partner</p><h3>iDnoBLes Quantum Ideas Inc.</h3><p>Church-focused software, mobile experiences and digital products designed to help ministries communicate, organize and worship well.</p></article>
         </div>
+        <section class="impact reveal" aria-labelledby="impact-title">
+          <div class="impact-grid">
+            <img class="impact-logo" src="assets/logo-icm-v1.jpg" alt="C&amp;S ICM Church emblem" width="104" height="104" loading="lazy" />
+            <div>
+              <h3 id="impact-title">Our Impact to the <em>Body of Christ</em></h3>
+              <p class="impact-lede">Apps we&rsquo;ve built&hellip;</p>
+            </div>
+            <div class="impact-copy">
+              <p>Ministry does not stop at the church doors. Through our Media / IT ministry and iDnoBLes Quantum Ideas Inc., we build tools that help the Church gather, worship and stay connected &mdash; serving our congregation here in Cincinnati and blessing the wider Body of Christ.</p>
+              <p>These are the apps we&rsquo;ve built for that mission.</p>
+            </div>
+          </div>
+          <div class="impact-index" aria-label="Featured apps">
+            <span><b>01</b><strong>C&amp;S Mobile</strong> Church life in your pocket</span>
+            <span><b>02</b><strong>Lets Worship</strong> Worship presentation &amp; live production</span>
+          </div>
+        </section>
         <section class="product-gallery mobile-gallery" aria-labelledby="mobile-apps-title">
           <div class="gallery-heading"><div><span class="gallery-no">01</span><h3 id="mobile-apps-title">Mobile App</h3></div><p>Our church app — connection, church life and ministry resources, right in your pocket.</p></div>
           <div class="mobile-app-grid solo">
@@ -913,7 +985,7 @@
   <script>
     (function(){
       var menuBtn=document.querySelector('.menu-btn'),navLinks=document.querySelector('.nav-links'),toast=document.getElementById('toast');
-      var pageMeta={home:['Home','Live status, next service, revival and latest sermon','C&S ICM — International Christian Ministry | Orisun Iyanu'],about:['About','Our heart, mission and beliefs','About — C&S ICM | Orisun Iyanu'],services:['Services','Sunday schedule, opening times and plan your visit','Services — C&S ICM | Orisun Iyanu'],live:['Live','Live Hub, notifications and social channels','Live — C&S ICM | Orisun Iyanu'],podcast:['Podcast','ICM Voices Sunday-service episodes','Podcast — C&S ICM | Orisun Iyanu'],events:['Events','Thanksgiving, Christmas, New Year’s Eve, New Year and milestones','Events — C&S ICM | Orisun Iyanu'],revival:['Quarterly Revival','Worship, prayer, Word, testimonies and flyers','Revival — C&S ICM | Orisun Iyanu'],ministries:['Ministries / Departments','Fifteen ministry departments and leadership listings','Ministries — C&S ICM | Orisun Iyanu'],community:['Our Community','Church family gallery — worship, prayer, celebration and members’ moments','Community — C&S ICM | Orisun Iyanu'],media:['Media / IT','C&S Mobile app and Lets Worship desktop platform','Media / IT — C&S ICM | Orisun Iyanu'],give:['Give','Verified giving information','Give — C&S ICM | Orisun Iyanu'],contact:['Contact','Phone, email and address','Contact — C&S ICM | Orisun Iyanu']};
+      var pageMeta={home:['Home','Live status, next service, revival and latest sermon','C&S ICM — International Christian Ministry | Orisun Iyanu'],about:['About','Our heart, mission and beliefs','About — C&S ICM | Orisun Iyanu'],services:['Services','Sunday schedule, opening times and plan your visit','Services — C&S ICM | Orisun Iyanu'],live:['Live','Live Hub, notifications and social channels','Live — C&S ICM | Orisun Iyanu'],podcast:['Podcast','ICM Voices Sunday-service episodes','Podcast — C&S ICM | Orisun Iyanu'],events:['Events','Thanksgiving, Christmas, New Year’s Eve, New Year and milestones','Events — C&S ICM | Orisun Iyanu'],revival:['Quarterly Revival','Worship, prayer, Word, testimonies and flyers','Revival — C&S ICM | Orisun Iyanu'],ministries:['Ministries / Departments','Fifteen ministry departments and leadership listings','Ministries — C&S ICM | Orisun Iyanu'],community:['Our Community','Church family gallery — worship, prayer, celebration and members’ moments','Community — C&S ICM | Orisun Iyanu'],media:['Media / IT','Our Impact to the Body of Christ — apps we have built: C&S Mobile and Lets Worship','Media / IT — C&S ICM | Orisun Iyanu'],give:['Give','Verified giving information','Give — C&S ICM | Orisun Iyanu'],contact:['Contact','Phone, email and address','Contact — C&S ICM | Orisun Iyanu']};
       var pageAliases={watch:'live','media-it':'media'};
       function showToast(text){toast.textContent=text;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2200);}
       function currentPage(){var m=location.hash.match(/^#\/(.+)$/);var p=m?m[1]:'home';if(pageAliases[p])p=pageAliases[p];return pageMeta[p]?p:'home';}
@@ -969,6 +1041,8 @@
       var stageState=document.getElementById('stageState'),toast=document.getElementById('toast');
       var state='offline',player=null,timer=null,pollTimer=null,safetyTimer=null,readyTimer=null,apiPromise=null,rebuilt=false,readyFired=false,probed=false;
       var examinedIds={},examinedCount=0,advancing=false,advancedFromId='',advanceTimer=null,confirmTimer=null,confirming=false;
+      var sampleId='',sampleDuration=null,sampleAt=0;
+      function resetSample(){sampleId='';sampleDuration=null;sampleAt=0;}
       function showToast(text){if(!toast)return;toast.textContent=text;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2200);}
       function syncBanner(v){if(typeof window.icmLiveDetected==='function')window.icmLiveDetected(v);}
       function setPanel(name){
@@ -982,47 +1056,66 @@
         if(name!=='live')liveTitle.textContent='';
         stageState.textContent=name==='live'?'Live now on YouTube':name==='checking'?'Checking YouTube…':'Not live right now';
       }
-      function clearTimers(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}if(safetyTimer){clearTimeout(safetyTimer);safetyTimer=null;}if(readyTimer){clearTimeout(readyTimer);readyTimer=null;}if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}if(confirmTimer){clearTimeout(confirmTimer);confirmTimer=null;}confirming=false;advancing=false;advancedFromId='';}
+      function clearTimers(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}if(safetyTimer){clearTimeout(safetyTimer);safetyTimer=null;}if(readyTimer){clearTimeout(readyTimer);readyTimer=null;}if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}if(confirmTimer){clearTimeout(confirmTimer);confirmTimer=null;}confirming=false;advancing=false;advancedFromId='';resetSample();}
       function destroyPlayer(){if(player){try{player.destroy();}catch(e){}player=null;}var m=document.getElementById('ytPlayerMount');if(m)m.innerHTML='';}
       function teardown(){clearTimers();destroyPlayer();}
-      function goOffline(){teardown();setPanel('offline');syncBanner(false);}
+      function goOffline(){if(player){try{player.pauseVideo();}catch(e){}}teardown();setPanel('offline');syncBanner(false);}
       function goLive(){clearTimers();try{var d=player&&player.getVideoData?player.getVideoData():null;if(d&&d.title)liveTitle.textContent=d.title;}catch(e){}setPanel('live');syncBanner(true);showToast('C&S ICM is live on YouTube');}
       function currentVideoId(){try{var vd=player&&player.getVideoData?player.getVideoData():null;return vd&&vd.video_id?vd.video_id:'';}catch(e){return '';}}
       function advanceOrOffline(){
         if(state!=='checking'||advancing)return;
         var id=currentVideoId();
-        if(id&&examinedIds[id])return;
+        resetSample();
+        if(id&&examinedIds[id]){goOffline();return;}
         if(id)examinedIds[id]=true;
         examinedCount++;
         if(examinedCount>=3){goOffline();return;}
         advancing=true;advancedFromId=id;
-        advanceTimer=setTimeout(function(){advancing=false;advancedFromId='';},6000);
+        advanceTimer=setTimeout(function(){advancing=false;advancedFromId='';resetSample();evaluate();},6000);
         try{player.nextVideo();}catch(e){advancing=false;advancedFromId='';goOffline();}
       }
-      function confirmLive(){
+      function scheduleSample(){
         if(state!=='checking'||confirming)return;
         confirming=true;
         confirmTimer=setTimeout(function(){
-          confirming=false;
-          if(state!=='checking'||!player)return;
-          var s=null,d=null;
-          try{s=player.getPlayerState();d=player.getDuration();}catch(e){return;}
-          if((s===1||s===3)&&typeof d==='number'&&!isNaN(d)&&d<=0)goLive();
-          else evaluate();
-        },1200);
+          confirming=false;confirmTimer=null;
+          if(state==='checking')evaluate();
+        },2000);
       }
+      /* Live test: a running live stream reports getDuration() as the elapsed
+         broadcast time, so it GROWS between samples ~2s apart. A replay/VOD
+         reports one fixed positive length. Duration stuck at 0 while playing
+         is treated as live (metadata not loaded yet). */
       function evaluate(){
         if(state!=='checking'||!player||!player.getPlayerState)return;
-        var s=null,d=null;
-        try{s=player.getPlayerState();d=player.getDuration();}catch(e){return;}
+        var s=null,d=null,ct=null;
+        try{s=player.getPlayerState();d=player.getDuration();ct=player.getCurrentTime();}catch(e){return;}
         if(s!==1&&s!==3)return;
-        if(advancing&&advancedFromId){var cid=currentVideoId();if(cid&&cid!==advancedFromId){advancing=false;advancedFromId='';if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}}
+        var cid=currentVideoId();
+        if(advancing){
+          if(cid&&cid!==advancedFromId){advancing=false;advancedFromId='';resetSample();if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}
+          else return;
+        }
         if(typeof d!=='number'||isNaN(d))return;
-        if(d<=0)confirmLive();
-        else advanceOrOffline();
+        /* Fast signal: joining far into the timeline within seconds of
+           pressing play means we landed at the live edge. */
+        if(typeof ct==='number'&&!isNaN(ct)&&ct>120){goLive();return;}
+        var now=Date.now();
+        if(!sampleId||sampleId!==cid||sampleDuration===null){
+          sampleId=cid||'current';sampleDuration=d;sampleAt=now;scheduleSample();return;
+        }
+        if(now-sampleAt<1800){scheduleSample();return;}
+        var first=sampleDuration;
+        if(first>0&&d>first+0.5){goLive();return;}
+        if(d<=0&&first<=0){goLive();return;}
+        if(d>0&&first>0&&Math.abs(d-first)<=0.5){advanceOrOffline();return;}
+        /* Metadata landed between samples (0 -> positive): sample again so
+           a replay's fixed length is never mistaken for growth. */
+        sampleDuration=d;sampleAt=now;scheduleSample();
       }
       function loadApi(){if(window.YT&&YT.Player)return Promise.resolve();if(apiPromise)return apiPromise;apiPromise=new Promise(function(resolve,reject){var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)prev();resolve();};var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){apiPromise=null;reject(new Error('YouTube player failed to load'));};document.head.appendChild(s);setTimeout(function(){if(!(window.YT&&YT.Player)){apiPromise=null;reject(new Error('YouTube player timed out'));} },8000);});return apiPromise;}
       function buildPlayer(){
+        resetSample();
         if(readyTimer){clearTimeout(readyTimer);readyTimer=null;}
         if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
         destroyPlayer();
@@ -1052,9 +1145,13 @@
         teardown();rebuilt=false;examinedIds={};examinedCount=0;setPanel('checking');
         safetyTimer=setTimeout(function(){
           if(state!=='checking')return;
-          var s=null,d=null;
-          try{s=player&&player.getPlayerState?player.getPlayerState():null;d=player&&player.getDuration?player.getDuration():null;}catch(e){}
-          if((s===1||s===3)&&typeof d==='number'&&!isNaN(d)&&d<=0)goLive();else goOffline();
+          var s=null,d=null,ct=null;
+          try{s=player&&player.getPlayerState?player.getPlayerState():null;d=player&&player.getDuration?player.getDuration():null;ct=player&&player.getCurrentTime?player.getCurrentTime():null;}catch(e){}
+          var playing=(s===1||s===3);
+          var growing=playing&&typeof d==='number'&&!isNaN(d)&&sampleDuration!==null&&sampleDuration>0&&(sampleId==='current'||sampleId===currentVideoId())&&d>sampleDuration+0.5;
+          var liveEdge=playing&&typeof ct==='number'&&!isNaN(ct)&&ct>120;
+          var noLength=playing&&typeof d==='number'&&!isNaN(d)&&d<=0;
+          if(growing||liveEdge||noLength)goLive();else goOffline();
         },30000);
         loadApi().then(function(){if(state==='checking')buildPlayer();}).catch(function(){goOffline();});
       }
@@ -1073,7 +1170,7 @@
       document.getElementById('offlineRecheckBtn').addEventListener('click',function(){checkLive();});
       document.getElementById('liveRecheckBtn').addEventListener('click',function(){checkLive();});
       var tapBtn=document.getElementById('tapWatchBtn');
-      if(tapBtn)tapBtn.addEventListener('click',function(){if(player){try{player.mute();}catch(e){}try{player.playVideo();}catch(e){}evaluate();}});
+      if(tapBtn)tapBtn.addEventListener('click',function(){if(player){try{player.mute();}catch(e){}try{player.playVideo();}catch(e){}evaluate();setTimeout(evaluate,700);}});
       document.addEventListener('visibilitychange',function(){if(!document.hidden&&onWatchPage()&&state!=='live')checkLive();});
       function shareLive(){var text='Join C&S ICM for live worship: '+LIVE_URL;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){showToast('Live details copied');}).catch(function(){showToast('Use the Watch Live on YouTube button to share');});}else showToast('Use the Watch Live on YouTube button to share');}
       document.getElementById('offlineShareBtn').addEventListener('click',shareLive);
@@ -1141,6 +1238,101 @@
         });
       }
       window.addEventListener('hashchange',syncParent);syncParent();
+    })();
+  </script>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="liquidMelt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="liquidTurb" type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="2" seed="7" result="noise"/><feDisplacementMap id="liquidDisp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+  <script>
+    /* Image accordion — Community gallery: hover (desktop) / tap (mobile) stretches one photo open. First tap expands; tapping the open photo still opens the lightbox. */
+    (function(){
+      var grid=document.querySelector('#community .community-grid');if(!grid)return;
+      var cards=Array.prototype.slice.call(grid.querySelectorAll('.community-card'));if(!cards.length)return;
+      function setActive(card){cards.forEach(function(c){c.classList.toggle('is-active',c===card);});}
+      if(!grid.querySelector('.community-card.is-active'))setActive(cards[0]);
+      var hoverable=window.matchMedia('(hover:hover) and (min-width:701px)');
+      cards.forEach(function(card){
+        card.addEventListener('mouseenter',function(){if(hoverable.matches)setActive(card);});
+        card.addEventListener('focusin',function(){setActive(card);});
+      });
+      grid.addEventListener('click',function(e){
+        var card=e.target&&e.target.closest?e.target.closest('.community-card'):null;
+        if(card&&!card.classList.contains('is-active')){e.preventDefault();e.stopPropagation();setActive(card);}
+      },true);
+    })();
+  </script>
+  <script>
+    /* 3D parallax + liquid distortion — Home hero: layers drift a few pixels with the cursor (desktop) and with scroll (mobile); scrolling past the hero gently ripples and melts the artwork's lower edge. Disabled for reduced motion; without JS the hero shows normally. */
+    (function(){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      var hero=document.getElementById('welcome');if(!hero)return;
+      var art=hero.querySelector('.hero-art');if(!art)return;
+      var sun=art.querySelector('.sun'),arches=art.querySelector('.arches'),logo=art.querySelector('.hero-logo'),label=art.querySelector('.hero-label');
+      var disp=document.getElementById('liquidDisp'),turb=document.getElementById('liquidTurb');
+      var tx=0,ty=0,cx=0,cy=0,visible=false,lastP=-1,lastScale=-1;
+      if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+        hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();if(r.width&&r.height){tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;}});
+        hero.addEventListener('mouseleave',function(){tx=0;ty=0;});
+      }
+      if('IntersectionObserver' in window){new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:0}).observe(hero);}else visible=true;
+      function set(el,depth,scrollShift){
+        if(!el)return;
+        el.style.transform='translate3d('+(cx*depth).toFixed(2)+'px,'+(cy*depth+scrollShift).toFixed(2)+'px,0)';
+      }
+      function frame(){
+        requestAnimationFrame(frame);
+        if(!visible||!hero.classList.contains('route-active'))return;
+        cx+=(tx-cx)*.055;cy+=(ty-cy)*.055;
+        var r=hero.getBoundingClientRect();
+        var p=r.height>0?Math.min(Math.max(-r.top/r.height,0),1):0;
+        set(sun,4,p*6);
+        set(arches,7,-p*4);
+        set(logo,11,-p*10);
+        if(label)label.style.transform='translate3d('+(-cx*5).toFixed(2)+'px,'+(-cy*5+p*3).toFixed(2)+'px,0)';
+        if(Math.abs(p-lastP)>.004){
+          lastP=p;
+          var scale=p<=.02?0:Math.min(4+p*20,24);
+          if(disp&&Math.abs(scale-lastScale)>.5){lastScale=scale;disp.setAttribute('scale',scale.toFixed(1));if(turb)turb.setAttribute('baseFrequency',(0.011+p*.008).toFixed(3)+' '+(0.019+p*.012).toFixed(3));}
+          var filt=p>.02?'url(#liquidMelt)':'';
+          if(arches)arches.style.filter=filt;
+          if(logo)logo.style.filter=filt;
+          if(arches){var mask=p>.05?'linear-gradient(to bottom, #000 '+(100-p*20).toFixed(1)+'%, transparent 100%)':'';arches.style.webkitMaskImage=mask;arches.style.maskImage=mask;}
+        }
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+  <script>
+    /* Exploded view — About / Our Story timeline: milestones start gathered together, break apart as the timeline scrolls through view, and come back together. Without JS (or with reduced motion) they rest in their normal spread. */
+    (function(){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      var tl=document.getElementById('storyTimeline');if(!tl)return;
+      var ms=Array.prototype.slice.call(tl.querySelectorAll('.milestone'));if(ms.length<2)return;
+      var ticking=false;
+      function update(){
+        ticking=false;
+        var r=tl.getBoundingClientRect();if(!r.height)return;
+        var vh=window.innerHeight||document.documentElement.clientHeight;
+        var p=(vh-r.top)/(vh+r.height);p=Math.min(Math.max(p,0),1);
+        var e=Math.sin(p*Math.PI);
+        tl.style.setProperty('--explode',e.toFixed(3));
+        var vertical=window.innerWidth<=700;
+        ms.forEach(function(m,i){
+          var dir=i===0?1:(i===ms.length-1?-1:0);
+          if(dir!==0){
+            var dist=vertical?(m.offsetHeight+18):(m.offsetWidth+18);
+            var off=dist*(1-e)*dir;
+            m.style.transform=vertical?'translate3d(0,'+off.toFixed(1)+'px,0)':'translate3d('+off.toFixed(1)+'px,0,0)';
+            m.style.zIndex='2';
+          }else{
+            m.style.transform='translate3d(0,'+((1-e)*-8).toFixed(1)+'px,0) scale('+(0.97+0.03*e).toFixed(3)+')';
+            m.style.zIndex='3';
+          }
+        });
+      }
+      function request(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+      window.addEventListener('scroll',request,{passive:true});
+      window.addEventListener('resize',request);
+      window.addEventListener('hashchange',function(){setTimeout(request,80);});
+      request();
     })();
   </script>
 </body>
